@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Process and Resource Names</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h2>Deadlock Detection System</h2>
+</header>
+
+<div class="container">
+
+    <h1>Process and Resource Configuration</h1>
+
+    <p class="subtitle">
+        Enter names and total resource instances
+    </p>
+
+    <div class="content">
+
+        <form method="POST" action="{{ url_for('configure') }}">
+
+            <!-- Pass counts to the next page -->
+
+            <input type="hidden"
+                   name="p_count"
+                   value="{{ p_count }}">
+
+            <input type="hidden"
+                   name="r_count"
+                   value="{{ r_count }}">
+
+            <h2>Process Names</h2>
+
+            {% for i in range(p_count) %}
+
+                <label>Process {{ i+1 }}</label>
+
+                <input
+                    type="text"
+                    name="process{{ i }}"
+                    value="P{{ i+1 }}"
+                    required
+                >
+
+            {% endfor %}
+
+            <br><br>
+
+            <h2>Resource Details</h2>
+
+            {% for i in range(r_count) %}
+
+                <label>Resource {{ i+1 }} Name</label>
+
+                <input
+                    type="text"
+                    name="resource{{ i }}"
+                    value="R{{ i+1 }}"
+                    required
+                >
+
+                <label>Total Instances</label>
+
+                <input
+                    type="number"
+                    name="total{{ i }}"
+                    min="1"
+                    required
+                >
+
+            {% endfor %}
+
+            <button type="submit" class="btn">
+                Continue
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

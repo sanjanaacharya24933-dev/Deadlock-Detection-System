@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Process and Resource Input</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h2>Deadlock Detection System</h2>
+</header>
+
+<div class="container">
+
+    <h1>Process and Resource Details</h1>
+
+    <p class="subtitle">
+        Enter the number of processes and resources
+    </p>
+
+    <div class="content">
+
+        <form method="POST" action="{{ url_for('input_page') }}">
+
+            <label>Number of Processes</label>
+
+            <input
+                type="number"
+                name="process_count"
+                min="1"
+                max="20"
+                placeholder="Example: 3"
+                required
+            >
+
+            <label>Number of Resources</label>
+
+            <input
+                type="number"
+                name="resource_count"
+                min="1"
+                max="20"
+                placeholder="Example: 2"
+                required
+            >
+
+            <button type="submit" class="btn">
+                Continue
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resource Matrices</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h2>Deadlock Detection System</h2>
+</header>
+
+<div class="container">
+
+    <h1>Resource Allocation and Request Matrices</h1>
+
+    <p class="subtitle">
+        Enter the allocated and requested instances
+    </p>
+
+    <div class="content">
+
+        <form method="POST" action="/detect">
+
+            {% for p in processes %}
+                <input type="hidden" name="processes" value="{{ p }}">
+            {% endfor %}
+
+            {% for r in resources %}
+                <input type="hidden" name="resources" value="{{ r }}">
+            {% endfor %}
+
+            {% for t in total %}
+                <input type="hidden" name="total" value="{{ t }}">
+            {% endfor %}
+
+            <h2>Resource Allocation Matrix</h2>
+
+            <div class="table-container">
+                <table>
+                    <tr>
+                        <th>Process</th>
+                        {% for r in resources %}
+                            <th>{{ r }}</th>
+                        {% endfor %}
+                    </tr>
+
+                    {% for p in processes %}
+                    {% set i = loop.index0 %}
+                    <tr>
+                        <td>{{ p }}</td>
+
+                        {% for r in resources %}
+                        {% set j = loop.index0 %}
+                        <td>
+                            <input type="number"
+                                   name="alloc_{{ i }}_{{ j }}"
+                                   min="0"
+                                   value="0"
+                                   required>
+                        </td>
+                        {% endfor %}
+                    </tr>
+                    {% endfor %}
+                </table>
+            </div>
+
+            <br>
+
+            <h2>Resource Request Matrix</h2>
+
+            <div class="table-container">
+                <table>
+                    <tr>
+                        <th>Process</th>
+                        {% for r in resources %}
+                            <th>{{ r }}</th>
+                        {% endfor %}
+                    </tr>
+
+                    {% for p in processes %}
+                    {% set i = loop.index0 %}
+                    <tr>
+                        <td>{{ p }}</td>
+
+                        {% for r in resources %}
+                        {% set j = loop.index0 %}
+                        <td>
+                            <input type="number"
+                                   name="req_{{ i }}_{{ j }}"
+                                   min="0"
+                                   value="0"
+                                   required>
+                        </td>
+                        {% endfor %}
+                    </tr>
+                    {% endfor %}
+                </table>
+            </div>
+
+            <br>
+
+            <h2>Total Resource Instances</h2>
+
+            {% for r in resources %}
+                <p>
+                    <strong>{{ r }}:</strong>
+                    {{ total[loop.index0] }}
+                </p>
+            {% endfor %}
+
+            <button type="submit" class="btn">
+                Detect Deadlock
+            </button>
+
+        </form>
+
+    </div>
+</div>
+
+</body>
+</html>

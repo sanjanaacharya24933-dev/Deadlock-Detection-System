@@ -1,0 +1,309 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Deadlock Detection Result</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h2>Deadlock Detection System</h2>
+</header>
+
+<div class="container">
+
+    <h1>Deadlock Detection Result</h1>
+
+    <div class="content">
+
+        <!-- DEADLOCK STATUS -->
+
+        {% if deadlocked %}
+
+            <h2 style="color:red;">DEADLOCK DETECTED!</h2>
+
+            <p>Processes involved in deadlock:</p>
+
+            {% for p in deadlocked %}
+                <p><strong>{{ p }}</strong></p>
+            {% endfor %}
+
+        {% else %}
+
+            <h2 style="color:green;">NO DEADLOCK DETECTED!</h2>
+
+            <p>All processes can complete.</p>
+
+        {% endif %}
+
+
+        <!-- ALLOCATION MATRIX -->
+
+        <hr>
+
+        <h2>Resource Allocation Matrix</h2>
+
+        <table>
+            <tr>
+                <th>Process</th>
+
+                {% for r in resources %}
+                    <th>{{ r }}</th>
+                {% endfor %}
+            </tr>
+
+            {% for p in processes %}
+            <tr>
+                <td>{{ p }}</td>
+
+                {% for value in allocation[loop.index0] %}
+                    <td>{{ value }}</td>
+                {% endfor %}
+            </tr>
+            {% endfor %}
+        </table>
+
+
+        <!-- REQUEST MATRIX -->
+
+        <hr>
+
+        <h2>Resource Request Matrix</h2>
+
+        <table>
+            <tr>
+                <th>Process</th>
+
+                {% for r in resources %}
+                    <th>{{ r }}</th>
+                {% endfor %}
+            </tr>
+
+            {% for p in processes %}
+            <tr>
+                <td>{{ p }}</td>
+
+                {% for value in request_matrix[loop.index0] %}
+                    <td>{{ value }}</td>
+                {% endfor %}
+            </tr>
+            {% endfor %}
+        </table>
+
+
+        <!-- AVAILABLE RESOURCES -->
+
+        <hr>
+
+        <h2>Available Resources</h2>
+
+        {% for r in resources %}
+            <p>
+                {{ r }} : {{ available[loop.index0] }}
+            </p>
+        {% endfor %}
+
+
+        <!-- PROCESS COMPLETION ORDER -->
+
+        <h2>Process Completion Order</h2>
+
+        {% if finish_order %}
+            <p>{{ finish_order | join(" → ") }}</p>
+        {% else %}
+            <p>No process completed.</p>
+        {% endif %}
+
+
+        <!-- DEADLOCK ANALYSIS AND RECOVERY -->
+
+        <hr>
+
+        <h2>Deadlock Analysis</h2>
+
+        {% if deadlocked %}
+
+        <div style="
+            background:#fff0f0;
+            border:1px solid #ffcccc;
+            border-radius:10px;
+            padding:20px;
+            margin:20px 0;
+            text-align:left;
+        ">
+
+            <h3 style="color:red;">
+                Deadlock Detected!
+            </h3>
+
+            <p>
+                The system has detected processes that cannot
+                complete with the currently available resources.
+            </p>
+
+            <h3>Affected Processes</h3>
+
+            <p>
+                {% for p in deadlocked %}
+                    <strong>{{ p }}</strong>
+                    {% if not loop.last %}, {% endif %}
+                {% endfor %}
+            </p>
+
+            <h3>Reason for Deadlock</h3>
+
+            <p>
+                The outstanding resource requests of these processes
+                cannot be satisfied using the currently available
+                resources. Therefore, they remain unfinished.
+            </p>
+
+            <h3>Suggested Recovery Actions</h3>
+
+            <ol>
+                <li>
+                    <strong>Process Termination:</strong>
+                    Select an affected process for termination
+                    according to system priority.
+                </li>
+
+                <li>
+                    <strong>Resource Release:</strong>
+                    Release resources held by the selected process.
+                </li>
+
+                <li>
+                    <strong>Resource Reallocation:</strong>
+                    Allocate released resources to waiting processes.
+                </li>
+
+                <li>
+                    <strong>Process Restart:</strong>
+                    Restart the terminated process when sufficient
+                    resources become available.
+                </li>
+
+                <li>
+                    <strong>Deadlock Prevention:</strong>
+                    Use resource allocation policies to reduce
+                    the possibility of future deadlocks.
+                </li>
+            </ol>
+
+        </div>
+
+        {% else %}
+
+        <div style="
+            background:#eaffea;
+            border:1px solid #b5e6b5;
+            border-radius:10px;
+            padding:20px;
+            margin:20px 0;
+        ">
+
+            <h3 style="color:green;">
+                System is Deadlock Free!
+            </h3>
+
+            <p>
+                All processes can complete successfully
+                in the calculated execution order.
+            </p>
+
+            <p>
+                No deadlock recovery action is required.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- RESOURCE ALLOCATION GRAPH -->
+
+        <hr>
+
+        <h2>Resource Allocation Graph</h2>
+
+        <p>
+            Blue arrows: Normal allocation edges.
+            Orange arrows: Normal request edges.
+            Red solid arrows: Deadlock allocation edges.
+            Red dashed arrows: Deadlock request edges.
+        </p>
+
+        <div style="margin-top:20px;">
+
+            <img
+                src="{{ url_for('static', filename=graph_file) }}"
+                alt="Resource Allocation Graph"
+                style="
+                    width:100%;
+                    max-width:900px;
+                    height:auto;
+                    border:1px solid #ddd;
+                    border-radius:10px;
+                "
+            >
+
+        </div>
+
+
+        <!-- DOWNLOAD GRAPH BUTTON -->
+
+        <div style="
+            margin-top:25px;
+            margin-bottom:25px;
+            text-align:center;
+        ">
+
+            <a
+                href="{{ url_for('static', filename=graph_file) }}"
+                download="resource_allocation_graph.png"
+                class="btn"
+            >
+                Download Graph
+            </a>
+
+        </div>
+        <!-- DOWNLOAD PDF REPORT -->
+
+<div style="
+    margin-top:20px;
+    margin-bottom:25px;
+    text-align:center;
+">
+
+    <a
+        href="{{ url_for('static', filename=pdf_file) }}"
+        download="deadlock_detection_report.pdf"
+        class="btn"
+    >
+        Download PDF Report
+    </a>
+
+</div>
+
+
+        <!-- BACK TO HOME -->
+
+        <a href="/" class="btn">
+            Back to Home
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Deadlock Detection System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h2>Deadlock Detection System</h2>
+    </header>
+
+    <main class="container">
+
+        <h1>Deadlock Detection in Operating Systems</h1>
+
+        <p class="subtitle">
+            Using Graph Theory and Multiple Resource Instances
+        </p>
+
+        <div class="content">
+
+            <h2>Welcome!</h2>
+
+            <p>
+                This application detects deadlocks in operating
+                systems using resource allocation and request
+                matrices.
+            </p>
+
+            <p>
+                It uses graph theory and a multiple-instance
+                deadlock detection algorithm to identify
+                processes involved in deadlocks.
+            </p>
+
+              <a href="{{ url_for('input_page') }}" class="btn">
+                 Get Started
+              </a>
+        </div>
+
+    </main>
+
+</body>
+</html>
